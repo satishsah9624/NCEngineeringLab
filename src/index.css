@@ -4,23 +4,30 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-navy: #0f172a;
-  --color-orange: #f97316;
-  --color-slate-gray: #64748b;
 }
 
 @layer base {
   body {
-    @apply bg-slate-50 text-navy font-sans antialiased;
+    @apply bg-slate-50 text-[#0f172a] font-sans antialiased;
   }
 }
 
-/* Technical Dashboard Aesthetic Overrides */
-.data-grid-border {
-  @apply border border-navy/10;
-}
+@layer utilities {
+  .animate-fade-in-left {
+    animation: fadeInLeft 0.8s ease-out forwards;
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
 
-.technical-label {
-  @apply font-mono text-[10px] uppercase tracking-wider text-slate-gray;
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }
