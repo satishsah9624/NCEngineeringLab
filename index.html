@@ -1,461 +1,597 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NC Engineering Consultancy Lab Pvt Ltd</title>
-    <!-- Fonts -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NC Engineering Consultancy Lab Pvt Ltd | Rajbiraj, Saptari</title>
+    <meta name="description" content="Professional civil engineering laboratory in Rajbiraj, Saptari, providing precision testing services for soil, concrete, bitumen, and more.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS (Vite will process this via the CSS entry point) -->
-    <link rel="stylesheet" href="/src/index.css">
-  </head>
-  <body class="bg-slate-50 text-[#0f172a] font-sans antialiased selection:bg-[#f97316] selection:text-white">
     
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0f172a',
+                        orange: '#f97316',
+                        'slate-gray': '#64748b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'fade-in-left': 'fadeInLeft 0.8s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-50px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        .technical-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .nav-scrolled {
+            background-color: #0f172a;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-navy font-sans antialiased selection:bg-orange selection:text-white">
+
     <!-- Navbar -->
-    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent py-6">
-      <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <div class="flex items-center gap-2">
-          <div class="w-10 h-10 bg-[#f97316] flex items-center justify-center rounded-sm">
-            <span class="font-mono font-bold text-white text-xl">NC</span>
-          </div>
-          <div class="flex flex-col">
-            <span id="nav-brand-text" class="font-bold tracking-tight leading-none text-[#0f172a] md:text-[#0f172a]">NC ENGINEERING</span>
-            <span class="text-[10px] font-mono text-[#f97316]">CONSULTANCY LAB</span>
-          </div>
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-orange flex items-center justify-center rounded-sm">
+                    <span class="font-mono font-bold text-white text-xl">NC</span>
+                </div>
+                <div class="flex flex-col">
+                    <span id="brand-name" class="font-bold tracking-tight leading-none text-navy">NC ENGINEERING</span>
+                    <span class="text-[10px] font-mono text-orange">CONSULTANCY LAB</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#services" class="nav-link text-sm font-medium transition-colors hover:text-orange text-navy/80">Services</a>
+                <a href="#gallery" class="nav-link text-sm font-medium transition-colors hover:text-orange text-navy/80">Gallery</a>
+                <a href="#about" class="nav-link text-sm font-medium transition-colors hover:text-orange text-navy/80">About</a>
+                <a href="#contact" class="nav-link text-sm font-medium transition-colors hover:text-orange text-navy/80">Contact</a>
+                <a href="#contact" class="bg-orange text-white px-5 py-2 text-sm font-bold rounded-sm hover:bg-orange/90 transition-all active:scale-95">REQUEST TEST</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-navy transition-colors">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
         </div>
 
-        <!-- Desktop Nav -->
-        <div class="hidden md:flex items-center gap-8">
-          <a href="#services" class="nav-link text-sm font-medium transition-colors hover:text-[#f97316] text-[#0f172a]/80">Services</a>
-          <a href="#gallery" class="nav-link text-sm font-medium transition-colors hover:text-[#f97316] text-[#0f172a]/80">Gallery</a>
-          <a href="#about" class="nav-link text-sm font-medium transition-colors hover:text-[#f97316] text-[#0f172a]/80">About</a>
-          <a href="#contact" class="nav-link text-sm font-medium transition-colors hover:text-[#f97316] text-[#0f172a]/80">Contact</a>
-          <a href="#contact" class="bg-[#f97316] text-white px-5 py-2 text-sm font-bold rounded-sm hover:bg-[#f97316]/90 transition-all active:scale-95">REQUEST TEST</a>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-navy p-6 flex flex-col gap-4 md:hidden border-t border-white/10 shadow-2xl">
+            <a href="#services" class="mobile-link text-white/80 text-lg font-medium">Services</a>
+            <a href="#gallery" class="mobile-link text-white/80 text-lg font-medium">Gallery</a>
+            <a href="#about" class="mobile-link text-white/80 text-lg font-medium">About</a>
+            <a href="#contact" class="mobile-link text-white/80 text-lg font-medium">Contact</a>
+            <a href="#contact" class="mobile-link bg-orange text-white py-3 text-center font-bold rounded-sm">REQUEST TEST</a>
         </div>
-
-        <!-- Mobile Toggle -->
-        <button id="mobile-menu-toggle" class="md:hidden text-[#0f172a]">
-          <i data-lucide="menu" id="menu-icon"></i>
-        </button>
-      </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-[#0f172a] p-6 flex flex-col gap-4 md:hidden border-t border-white/10">
-        <a href="#services" class="mobile-link text-white/80 text-lg font-medium">Services</a>
-        <a href="#gallery" class="mobile-link text-white/80 text-lg font-medium">Gallery</a>
-        <a href="#about" class="mobile-link text-white/80 text-lg font-medium">About</a>
-        <a href="#contact" class="mobile-link text-white/80 text-lg font-medium">Contact</a>
-        <a href="#contact" class="mobile-link bg-[#f97316] text-white py-3 text-center font-bold rounded-sm">REQUEST TEST</a>
-      </div>
     </nav>
 
     <main>
-      <!-- Hero Section -->
-      <section class="relative h-screen flex items-center overflow-hidden">
-        <div class="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&q=80&w=2000" 
-            alt="Construction Site"
-            class="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-          <div class="absolute inset-0 bg-[#0f172a]/80 mix-blend-multiply"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/40 to-transparent"></div>
-        </div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
-          <div class="max-w-2xl animate-fade-in-left">
-            <div class="flex items-center gap-3 mb-6">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-[#f97316]">ISO 9001:2015 CERTIFIED</span>
-              <div class="h-[1px] w-12 bg-[#f97316]/50"></div>
-            </div>
-            <h1 class="text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-6">
-              Precision <span class="text-[#f97316]">Engineering</span> Testing Services
-            </h1>
-            <p class="text-lg text-slate-300 mb-10 leading-relaxed max-w-lg">
-              NC Engineering Consultancy Lab Pvt Ltd provides industry-leading civil material testing and site inspection services in Rajbiraj, Saptari.
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <a href="#contact" class="group bg-[#f97316] text-white px-8 py-4 font-bold flex items-center gap-2 rounded-sm hover:bg-[#f97316]/90 transition-all">
-                REQUEST A TEST
-                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
-              </a>
-              <a href="#services" class="px-8 py-4 border border-white/20 text-white font-bold hover:bg-white/10 transition-all rounded-sm">
-                OUR SERVICES
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Services Section -->
-      <section id="services" class="py-24 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-          <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div class="max-w-xl">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-4 block">Testing Capabilities</span>
-              <h2 class="text-4xl font-bold text-[#0f172a] mb-4">Comprehensive Material Analysis</h2>
-              <p class="text-slate-500">Our laboratory is equipped with state-of-the-art instruments to provide accurate data for your infrastructure projects.</p>
-            </div>
-            <div class="flex gap-8">
-              <div class="flex flex-col">
-                <span class="text-3xl font-bold text-[#0f172a]">150+</span>
-                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Tests Daily</span>
-              </div>
-              <div class="flex flex-col">
-                <span class="text-3xl font-bold text-[#0f172a]">99.9%</span>
-                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Accuracy Rate</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#0f172a]/10 border border-[#0f172a]/10">
-            <!-- Soil Testing -->
-            <div class="bg-white p-8 group hover:bg-[#0f172a] transition-colors duration-500">
-              <div class="w-12 h-12 bg-[#f97316]/10 flex items-center justify-center mb-6 group-hover:bg-[#f97316] transition-colors">
-                <i data-lucide="droplets" class="text-[#f97316] group-hover:text-white transition-colors"></i>
-              </div>
-              <span class="font-mono text-[10px] text-[#f97316] mb-2 block">ASTM D422 / D698</span>
-              <h3 class="text-xl font-bold text-[#0f172a] mb-4 group-hover:text-white transition-colors">Soil Testing</h3>
-              <p class="text-slate-500 group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
-                Comprehensive analysis of soil properties including bearing capacity, moisture content, and grain size distribution.
-              </p>
-              <a href="#contact" class="inline-flex items-center gap-2 text-[#f97316] font-bold text-sm group-hover:text-white transition-colors">
-                LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-            <!-- Concrete Testing -->
-            <div class="bg-white p-8 group hover:bg-[#0f172a] transition-colors duration-500">
-              <div class="w-12 h-12 bg-[#f97316]/10 flex items-center justify-center mb-6 group-hover:bg-[#f97316] transition-colors">
-                <i data-lucide="construction" class="text-[#f97316] group-hover:text-white transition-colors"></i>
-              </div>
-              <span class="font-mono text-[10px] text-[#f97316] mb-2 block">ASTM C39 / C143</span>
-              <h3 class="text-xl font-bold text-[#0f172a] mb-4 group-hover:text-white transition-colors">Concrete Testing</h3>
-              <p class="text-slate-500 group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
-                Compressive strength testing, slump tests, and durability analysis to ensure structural integrity.
-              </p>
-              <a href="#contact" class="inline-flex items-center gap-2 text-[#f97316] font-bold text-sm group-hover:text-white transition-colors">
-                LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-            <!-- Aggregate Testing -->
-            <div class="bg-white p-8 group hover:bg-[#0f172a] transition-colors duration-500">
-              <div class="w-12 h-12 bg-[#f97316]/10 flex items-center justify-center mb-6 group-hover:bg-[#f97316] transition-colors">
-                <i data-lucide="layers" class="text-[#f97316] group-hover:text-white transition-colors"></i>
-              </div>
-              <span class="font-mono text-[10px] text-[#f97316] mb-2 block">ASTM C136 / C131</span>
-              <h3 class="text-xl font-bold text-[#0f172a] mb-4 group-hover:text-white transition-colors">Aggregate Testing</h3>
-              <p class="text-slate-500 group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
-                Sieve analysis, abrasion resistance, and impact value testing for coarse and fine aggregates.
-              </p>
-              <a href="#contact" class="inline-flex items-center gap-2 text-[#f97316] font-bold text-sm group-hover:text-white transition-colors">
-                LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-            <!-- Bitumen Testing -->
-            <div class="bg-white p-8 group hover:bg-[#0f172a] transition-colors duration-500">
-              <div class="w-12 h-12 bg-[#f97316]/10 flex items-center justify-center mb-6 group-hover:bg-[#f97316] transition-colors">
-                <i data-lucide="flask-conical" class="text-[#f97316] group-hover:text-white transition-colors"></i>
-              </div>
-              <span class="font-mono text-[10px] text-[#f97316] mb-2 block">ASTM D5 / D36</span>
-              <h3 class="text-xl font-bold text-[#0f172a] mb-4 group-hover:text-white transition-colors">Bitumen Testing</h3>
-              <p class="text-slate-500 group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
-                Penetration, softening point, and viscosity testing for asphalt and bituminous materials.
-              </p>
-              <a href="#contact" class="inline-flex items-center gap-2 text-[#f97316] font-bold text-sm group-hover:text-white transition-colors">
-                LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-            <!-- Material Quality -->
-            <div class="bg-white p-8 group hover:bg-[#0f172a] transition-colors duration-500">
-              <div class="w-12 h-12 bg-[#f97316]/10 flex items-center justify-center mb-6 group-hover:bg-[#f97316] transition-colors">
-                <i data-lucide="search" class="text-[#f97316] group-hover:text-white transition-colors"></i>
-              </div>
-              <span class="font-mono text-[10px] text-[#f97316] mb-2 block">ISO 9001:2015</span>
-              <h3 class="text-xl font-bold text-[#0f172a] mb-4 group-hover:text-white transition-colors">Material Quality</h3>
-              <p class="text-slate-500 group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
-                Rigorous quality assessment of steel reinforcement, bricks, and cement.
-              </p>
-              <a href="#contact" class="inline-flex items-center gap-2 text-[#f97316] font-bold text-sm group-hover:text-white transition-colors">
-                LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-            <!-- Site Inspection -->
-            <div class="bg-white p-8 group hover:bg-[#0f172a] transition-colors duration-500">
-              <div class="w-12 h-12 bg-[#f97316]/10 flex items-center justify-center mb-6 group-hover:bg-[#f97316] transition-colors">
-                <i data-lucide="hard-hat" class="text-[#f97316] group-hover:text-white transition-colors"></i>
-              </div>
-              <span class="font-mono text-[10px] text-[#f97316] mb-2 block">SITE-OPS-04</span>
-              <h3 class="text-xl font-bold text-[#0f172a] mb-4 group-hover:text-white transition-colors">Site Inspection</h3>
-              <p class="text-slate-500 group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
-                On-site monitoring and technical supervision to ensure compliance with standards.
-              </p>
-              <a href="#contact" class="inline-flex items-center gap-2 text-[#f97316] font-bold text-sm group-hover:text-white transition-colors">
-                LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Gallery Section -->
-      <section id="gallery" class="py-24 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6">
-          <div class="text-center mb-16">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-4 block">Visual Documentation</span>
-            <h2 class="text-4xl font-bold text-[#0f172a]">Laboratory in Action</h2>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="group relative h-80 overflow-hidden bg-[#0f172a]">
-              <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800" alt="Concrete Test" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" referrerPolicy="no-referrer">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] to-transparent opacity-60"></div>
-              <div class="absolute bottom-0 left-0 p-6">
-                <span class="font-mono text-[10px] text-white/60 mb-1 block">FIELD LOG: 2026</span>
-                <p class="text-white font-bold text-sm">Concrete Compression Test</p>
-              </div>
-            </div>
-            <div class="group relative h-80 overflow-hidden bg-[#0f172a]">
-              <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=800" alt="Soil Analysis" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" referrerPolicy="no-referrer">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] to-transparent opacity-60"></div>
-              <div class="absolute bottom-0 left-0 p-6">
-                <span class="font-mono text-[10px] text-white/60 mb-1 block">FIELD LOG: 2026</span>
-                <p class="text-white font-bold text-sm">Soil Sample Analysis</p>
-              </div>
-            </div>
-            <div class="group relative h-80 overflow-hidden bg-[#0f172a]">
-              <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800" alt="Sieve Analysis" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" referrerPolicy="no-referrer">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] to-transparent opacity-60"></div>
-              <div class="absolute bottom-0 left-0 p-6">
-                <span class="font-mono text-[10px] text-white/60 mb-1 block">FIELD LOG: 2026</span>
-                <p class="text-white font-bold text-sm">Aggregate Sieve Analysis</p>
-              </div>
-            </div>
-            <div class="group relative h-80 overflow-hidden bg-[#0f172a]">
-              <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=800" alt="Quality Control" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700" referrerPolicy="no-referrer">
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] to-transparent opacity-60"></div>
-              <div class="absolute bottom-0 left-0 p-6">
-                <span class="font-mono text-[10px] text-white/60 mb-1 block">FIELD LOG: 2026</span>
-                <p class="text-white font-bold text-sm">Field Quality Control</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section id="about" class="py-24 bg-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div class="animate-on-scroll">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-4 block">Company Profile</span>
-              <h2 class="text-4xl font-bold text-[#0f172a] mb-8 leading-tight">
-                Committed to Engineering Excellence in Rajbiraj
-              </h2>
-              <p class="text-slate-500 mb-8 leading-relaxed">
-                NC Engineering Consultancy Lab Pvt Ltd is a premier civil engineering laboratory based in Rajbiraj, Saptari. We specialize in providing high-precision testing services that form the backbone of safe and durable infrastructure.
-              </p>
-              
-              <div class="space-y-6">
-                <div class="flex gap-4">
-                  <div class="w-10 h-10 bg-[#f97316]/10 flex-shrink-0 flex items-center justify-center rounded-full">
-                    <i data-lucide="shield" class="text-[#f97316] w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <h4 class="font-bold text-[#0f172a]">Quality Assurance</h4>
-                    <p class="text-sm text-slate-500">Rigorous testing protocols following international standards.</p>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <div class="w-10 h-10 bg-[#f97316]/10 flex-shrink-0 flex items-center justify-center rounded-full">
-                    <i data-lucide="zap" class="text-[#f97316] w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <h4 class="font-bold text-[#0f172a]">Fast Turnaround</h4>
-                    <p class="text-sm text-slate-500">Efficient processing to keep your project on schedule.</p>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <div class="w-10 h-10 bg-[#f97316]/10 flex-shrink-0 flex items-center justify-center rounded-full">
-                    <i data-lucide="check-circle-2" class="text-[#f97316] w-5 h-5"></i>
-                  </div>
-                  <div>
-                    <h4 class="font-bold text-[#0f172a]">Certified Experts</h4>
-                    <p class="text-sm text-slate-500">A team of experienced engineers and lab technicians.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative">
-              <div class="aspect-square bg-[#0f172a] p-2">
+        <!-- Hero Section -->
+        <section class="relative h-screen flex items-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
                 <img 
-                  src="https://images.unsplash.com/photo-1503387762-592dee58c460?auto=format&fit=crop&q=80&w=1000" 
-                  alt="Engineering Office"
-                  class="w-full h-full object-cover opacity-80"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div class="absolute -bottom-8 -left-8 bg-[#f97316] p-8 text-white shadow-xl hidden md:block">
-                <div class="text-4xl font-bold mb-1">10+</div>
-                <div class="font-mono text-[10px] uppercase tracking-wider text-white/80">Years of Experience</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact Section -->
-      <section id="contact" class="py-24 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-6">
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-px bg-[#0f172a]/10 border border-[#0f172a]/10 overflow-hidden">
-            <!-- Info Column -->
-            <div class="bg-[#0f172a] p-12 text-white lg:col-span-1">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-[#f97316] mb-6 block">Contact Details</span>
-              <h2 class="text-3xl font-bold mb-10">Get in Touch</h2>
-              
-              <div class="space-y-8">
-                <div class="flex gap-4">
-                  <i data-lucide="map-pin" class="text-[#f97316] w-6 h-6 flex-shrink-0"></i>
-                  <div>
-                    <p class="font-bold mb-1">Location</p>
-                    <p class="text-slate-300 text-sm">Rajbiraj, Saptari, Nepal</p>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <i data-lucide="phone" class="text-[#f97316] w-6 h-6 flex-shrink-0"></i>
-                  <div>
-                    <p class="font-bold mb-1">Phone</p>
-                    <p class="text-slate-300 text-sm">+977-XXXXXXXXXX</p>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <i data-lucide="mail" class="text-[#f97316] w-6 h-6 flex-shrink-0"></i>
-                  <div>
-                    <p class="font-bold mb-1">Email</p>
-                    <p class="text-slate-300 text-sm">info@ncengineering.com.np</p>
-                  </div>
-                </div>
-                <div class="flex gap-4">
-                  <i data-lucide="clock" class="text-[#f97316] w-6 h-6 flex-shrink-0"></i>
-                  <div>
-                    <p class="font-bold mb-1">Business Hours</p>
-                    <p class="text-slate-300 text-sm">Sunday - Friday</p>
-                    <p class="text-slate-300 text-sm">9:30 AM - 5:30 PM</p>
-                    <p class="text-[#f97316] text-[10px] font-mono mt-1 uppercase">Saturday: Closed</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-16 pt-8 border-t border-white/10 flex gap-4">
-                <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-[#f97316] transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-[#f97316] transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-[#f97316] transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-              </div>
+                    src="https://images.unsplash.com/photo-1541888946425-d81bb19480c5?auto=format&fit=crop&q=80&w=2000" 
+                    alt="Construction Site"
+                    class="w-full h-full object-cover"
+                    referrerpolicy="no-referrer"
+                >
+                <div class="absolute inset-0 bg-navy/80 mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/40 to-transparent"></div>
             </div>
 
-            <!-- Form Column -->
-            <div class="bg-white p-12 lg:col-span-2">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-6 block">Service Request Form</span>
-              <h3 class="text-2xl font-bold text-[#0f172a] mb-8">Request a Laboratory Test</h3>
-              
-              <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="flex flex-col gap-2">
-                  <label class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Full Name</label>
-                  <input type="text" required class="w-full p-3 border border-[#0f172a]/10 bg-slate-50 focus:outline-none focus:border-[#f97316] transition-colors" placeholder="John Doe">
+            <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+                <div class="max-w-2xl animate-fade-in-left">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="technical-label text-orange">ISO 9001:2015 CERTIFIED</span>
+                        <div class="h-[1px] w-12 bg-orange/50"></div>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-6">
+                        Precision <span class="text-orange">Engineering</span> Testing Services
+                    </h1>
+                    <p class="text-lg text-slate-300 mb-10 leading-relaxed max-w-lg">
+                        NC Engineering Consultancy Lab Pvt Ltd provides industry-leading civil material testing and site inspection services in Rajbiraj, Saptari.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="group bg-orange text-white px-8 py-4 font-bold flex items-center gap-2 rounded-sm hover:bg-orange/90 transition-all">
+                            REQUEST A TEST
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#services" class="px-8 py-4 border border-white/20 text-white font-bold hover:bg-white/10 transition-all rounded-sm">
+                            OUR SERVICES
+                        </a>
+                    </div>
                 </div>
-                <div class="flex flex-col gap-2">
-                  <label class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Email Address</label>
-                  <input type="email" required class="w-full p-3 border border-[#0f172a]/10 bg-slate-50 focus:outline-none focus:border-[#f97316] transition-colors" placeholder="john@example.com">
-                </div>
-                <div class="flex flex-col gap-2 md:col-span-2">
-                  <label class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Testing Service</label>
-                  <select class="w-full p-3 border border-[#0f172a]/10 bg-slate-50 focus:outline-none focus:border-[#f97316] transition-colors appearance-none">
-                    <option>Soil Testing</option>
-                    <option>Concrete Testing</option>
-                    <option>Aggregate Testing</option>
-                    <option>Bitumen Testing</option>
-                    <option>Material Quality Testing</option>
-                    <option>Site Inspection Services</option>
-                    <option>General Inquiry</option>
-                    <option>Others Services</option>
-                  </select>
-                </div>
-                <div class="flex flex-col gap-2 md:col-span-2">
-                  <label class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Project Details / Message</label>
-                  <textarea rows="4" class="w-full p-3 border border-[#0f172a]/10 bg-slate-50 focus:outline-none focus:border-[#f97316] transition-colors resize-none" placeholder="Provide brief details about your testing requirements..."></textarea>
-                </div>
-                <div class="md:col-span-2">
-                  <button type="submit" class="w-full md:w-auto bg-[#0f172a] text-white px-10 py-4 font-bold hover:bg-[#f97316] transition-all active:scale-95">
-                    SUBMIT REQUEST
-                  </button>
-                </div>
-              </form>
             </div>
-          </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div class="max-w-xl">
+                        <span class="technical-label text-slate-gray mb-4 block">Testing Capabilities</span>
+                        <h2 class="text-4xl font-bold text-navy mb-4">Comprehensive Material Analysis</h2>
+                        <p class="text-slate-gray">Our laboratory is equipped with state-of-the-art instruments to provide accurate data for your infrastructure projects.</p>
+                    </div>
+                    <div class="flex gap-8">
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-bold text-navy">150+</span>
+                            <span class="technical-label text-slate-gray">Tests Daily</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-bold text-navy">99.9%</span>
+                            <span class="technical-label text-slate-gray">Accuracy Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-navy/10 border border-navy/10">
+                    <!-- Soil Testing -->
+                    <div class="bg-white p-8 group hover:bg-navy transition-colors duration-500">
+                        <div class="w-12 h-12 bg-orange/10 flex items-center justify-center mb-6 group-hover:bg-orange transition-colors">
+                            <i data-lucide="droplets" class="text-orange group-hover:text-white transition-colors"></i>
+                        </div>
+                        <span class="technical-label text-orange mb-2 block">ASTM D422 / D698</span>
+                        <h3 class="text-xl font-bold text-navy mb-4 group-hover:text-white transition-colors">Soil Testing</h3>
+                        <p class="text-slate-gray group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
+                            Comprehensive analysis of soil properties including bearing capacity, moisture content, and grain size distribution.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-sm group-hover:text-white transition-colors">
+                            LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Concrete Testing -->
+                    <div class="bg-white p-8 group hover:bg-navy transition-colors duration-500">
+                        <div class="w-12 h-12 bg-orange/10 flex items-center justify-center mb-6 group-hover:bg-orange transition-colors">
+                            <i data-lucide="construction" class="text-orange group-hover:text-white transition-colors"></i>
+                        </div>
+                        <span class="technical-label text-orange mb-2 block">ASTM C39 / C143</span>
+                        <h3 class="text-xl font-bold text-navy mb-4 group-hover:text-white transition-colors">Concrete Testing</h3>
+                        <p class="text-slate-gray group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
+                            Compressive strength testing, slump tests, and durability analysis to ensure structural integrity.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-sm group-hover:text-white transition-colors">
+                            LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Aggregate Testing -->
+                    <div class="bg-white p-8 group hover:bg-navy transition-colors duration-500">
+                        <div class="w-12 h-12 bg-orange/10 flex items-center justify-center mb-6 group-hover:bg-orange transition-colors">
+                            <i data-lucide="layers" class="text-orange group-hover:text-white transition-colors"></i>
+                        </div>
+                        <span class="technical-label text-orange mb-2 block">ASTM C136 / C131</span>
+                        <h3 class="text-xl font-bold text-navy mb-4 group-hover:text-white transition-colors">Aggregate Testing</h3>
+                        <p class="text-slate-gray group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
+                            Sieve analysis, abrasion resistance, and impact value testing for coarse and fine aggregates.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-sm group-hover:text-white transition-colors">
+                            LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Bitumen Testing -->
+                    <div class="bg-white p-8 group hover:bg-navy transition-colors duration-500">
+                        <div class="w-12 h-12 bg-orange/10 flex items-center justify-center mb-6 group-hover:bg-orange transition-colors">
+                            <i data-lucide="flask-conical" class="text-orange group-hover:text-white transition-colors"></i>
+                        </div>
+                        <span class="technical-label text-orange mb-2 block">ASTM D5 / D36</span>
+                        <h3 class="text-xl font-bold text-navy mb-4 group-hover:text-white transition-colors">Bitumen Testing</h3>
+                        <p class="text-slate-gray group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
+                            Penetration, softening point, and viscosity testing for asphalt and bituminous materials.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-sm group-hover:text-white transition-colors">
+                            LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Material Quality -->
+                    <div class="bg-white p-8 group hover:bg-navy transition-colors duration-500">
+                        <div class="w-12 h-12 bg-orange/10 flex items-center justify-center mb-6 group-hover:bg-orange transition-colors">
+                            <i data-lucide="search" class="text-orange group-hover:text-white transition-colors"></i>
+                        </div>
+                        <span class="technical-label text-orange mb-2 block">ISO 9001:2015</span>
+                        <h3 class="text-xl font-bold text-navy mb-4 group-hover:text-white transition-colors">Material Quality</h3>
+                        <p class="text-slate-gray group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
+                            Rigorous quality assessment of steel reinforcement, bricks, and cement.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-sm group-hover:text-white transition-colors">
+                            LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Site Inspection -->
+                    <div class="bg-white p-8 group hover:bg-navy transition-colors duration-500">
+                        <div class="w-12 h-12 bg-orange/10 flex items-center justify-center mb-6 group-hover:bg-orange transition-colors">
+                            <i data-lucide="hard-hat" class="text-orange group-hover:text-white transition-colors"></i>
+                        </div>
+                        <span class="technical-label text-orange mb-2 block">SITE-OPS-04</span>
+                        <h3 class="text-xl font-bold text-navy mb-4 group-hover:text-white transition-colors">Site Inspection</h3>
+                        <p class="text-slate-gray group-hover:text-white/70 transition-colors mb-6 text-sm leading-relaxed">
+                            On-site monitoring and technical supervision to ensure compliance with standards.
+                        </p>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-orange font-bold text-sm group-hover:text-white transition-colors">
+                            LEARN MORE <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-6 reveal">
+                <div class="text-center mb-16">
+                    <span class="technical-label text-slate-gray mb-4 block">Visual Documentation</span>
+                    <h2 class="text-4xl font-bold text-navy">Laboratory in Action</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="group relative h-80 overflow-hidden bg-navy">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=800" alt="Concrete Test" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="technical-label text-white/60 mb-1 block">FIELD LOG: 2026</span>
+                            <p class="text-white font-bold text-sm">Concrete Compression Test</p>
+                        </div>
+                    </div>
+                    <div class="group relative h-80 overflow-hidden bg-navy">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=800" alt="Soil Analysis" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="technical-label text-white/60 mb-1 block">FIELD LOG: 2026</span>
+                            <p class="text-white font-bold text-sm">Soil Sample Analysis</p>
+                        </div>
+                    </div>
+                    <div class="group relative h-80 overflow-hidden bg-navy">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=800" alt="Sieve Analysis" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="technical-label text-white/60 mb-1 block">FIELD LOG: 2026</span>
+                            <p class="text-white font-bold text-sm">Aggregate Sieve Analysis</p>
+                        </div>
+                    </div>
+                    <div class="group relative h-80 overflow-hidden bg-navy">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=800" alt="Quality Control" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy to-transparent opacity-60"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="technical-label text-white/60 mb-1 block">FIELD LOG: 2026</span>
+                            <p class="text-white font-bold text-sm">Field Quality Control</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <span class="technical-label text-slate-gray mb-4 block">Company Profile</span>
+                        <h2 class="text-4xl font-bold text-navy mb-8 leading-tight">
+                            Committed to Engineering Excellence in Rajbiraj
+                        </h2>
+                        <p class="text-slate-gray mb-8 leading-relaxed">
+                            NC Engineering Consultancy Lab Pvt Ltd is a premier civil engineering laboratory based in Rajbiraj, Saptari. We specialize in providing high-precision testing services that form the backbone of safe and durable infrastructure.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 bg-orange/10 flex-shrink-0 flex items-center justify-center rounded-full">
+                                    <i data-lucide="shield" class="text-orange w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy">Quality Assurance</h4>
+                                    <p class="text-sm text-slate-gray">Rigorous testing protocols following international standards.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 bg-orange/10 flex-shrink-0 flex items-center justify-center rounded-full">
+                                    <i data-lucide="zap" class="text-orange w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy">Fast Turnaround</h4>
+                                    <p class="text-sm text-slate-gray">Efficient processing to keep your project on schedule.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="w-10 h-10 bg-orange/10 flex-shrink-0 flex items-center justify-center rounded-full">
+                                    <i data-lucide="check-circle-2" class="text-orange w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy">Certified Experts</h4>
+                                    <p class="text-sm text-slate-gray">A team of experienced engineers and lab technicians.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="aspect-square bg-navy p-2">
+                            <img 
+                                src="https://images.unsplash.com/photo-1503387762-592dee58c460?auto=format&fit=crop&q=80&w=1000" 
+                                alt="Engineering Office"
+                                class="w-full h-full object-cover opacity-80"
+                            >
+                        </div>
+                        <div class="absolute -bottom-8 -left-8 bg-orange p-8 text-white shadow-xl hidden md:block">
+                            <div class="text-4xl font-bold mb-1">10+</div>
+                            <div class="technical-label text-white/80">Years of Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-6 reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-px bg-navy/10 border border-navy/10 overflow-hidden">
+                    <!-- Info Column -->
+                    <div class="bg-navy p-12 text-white lg:col-span-1">
+                        <span class="technical-label text-orange mb-6 block">Contact Details</span>
+                        <h2 class="text-3xl font-bold mb-10">Get in Touch</h2>
+                        
+                        <div class="space-y-8">
+                            <div class="flex gap-4">
+                                <i data-lucide="map-pin" class="text-orange w-6 h-6 flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-bold mb-1">Location</p>
+                                    <p class="text-slate-300 text-sm">Rajbiraj, Saptari, Nepal</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <i data-lucide="phone" class="text-orange w-6 h-6 flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-bold mb-1">Phone</p>
+                                    <p class="text-slate-300 text-sm">+977-XXXXXXXXXX</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <i data-lucide="mail" class="text-orange w-6 h-6 flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-bold mb-1">Email</p>
+                                    <p class="text-slate-300 text-sm">info@ncengineering.com.np</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <i data-lucide="clock" class="text-orange w-6 h-6 flex-shrink-0"></i>
+                                <div>
+                                    <p class="font-bold mb-1">Business Hours</p>
+                                    <p class="text-slate-300 text-sm">Sunday - Friday</p>
+                                    <p class="text-slate-300 text-sm">9:30 AM - 5:30 PM</p>
+                                    <p class="text-orange text-[10px] font-mono mt-1 uppercase">Saturday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-16 pt-8 border-t border-white/10 flex gap-4">
+                            <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-orange transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-orange transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-full hover:bg-orange transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Form Column -->
+                    <div class="bg-white p-12 lg:col-span-2">
+                        <span class="technical-label text-slate-gray mb-6 block">Service Request Form</span>
+                        <h3 class="text-2xl font-bold text-navy mb-8">Request a Laboratory Test</h3>
+                        
+                        <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="technical-label text-slate-gray">Full Name</label>
+                                <input type="text" required class="w-full p-3 border border-navy/10 bg-slate-50 focus:outline-none focus:border-orange transition-colors" placeholder="John Doe">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="technical-label text-slate-gray">Email Address</label>
+                                <input type="email" required class="w-full p-3 border border-navy/10 bg-slate-50 focus:outline-none focus:border-orange transition-colors" placeholder="john@example.com">
+                            </div>
+                            <div class="flex flex-col gap-2 md:col-span-2">
+                                <label class="technical-label text-slate-gray">Testing Service</label>
+                                <select class="w-full p-3 border border-navy/10 bg-slate-50 focus:outline-none focus:border-orange transition-colors appearance-none">
+                                    <option>Soil Testing</option>
+                                    <option>Concrete Testing</option>
+                                    <option>Aggregate Testing</option>
+                                    <option>Bitumen Testing</option>
+                                    <option>Material Quality Testing</option>
+                                    <option>Site Inspection Services</option>
+                                    <option>General Inquiry</option>
+                                    <option>Others Services</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-2 md:col-span-2">
+                                <label class="technical-label text-slate-gray">Project Details / Message</label>
+                                <textarea rows="4" class="w-full p-3 border border-navy/10 bg-slate-50 focus:outline-none focus:border-orange transition-colors resize-none" placeholder="Provide brief details about your testing requirements..."></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="w-full md:w-auto bg-navy text-white px-10 py-4 font-bold hover:bg-orange transition-all active:scale-95">
+                                    SUBMIT REQUEST
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-[#0f172a] text-white pt-20 pb-10">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div class="col-span-1 md:col-span-2">
-            <div class="flex items-center gap-2 mb-6">
-              <div class="w-8 h-8 bg-[#f97316] flex items-center justify-center rounded-sm">
-                <span class="font-mono font-bold text-white text-lg">NC</span>
-              </div>
-              <span class="font-bold tracking-tight">NC ENGINEERING CONSULTANCY LAB</span>
+    <footer class="bg-navy text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-orange flex items-center justify-center rounded-sm">
+                            <span class="font-mono font-bold text-white text-lg">NC</span>
+                        </div>
+                        <span class="font-bold tracking-tight">NC ENGINEERING CONSULTANCY LAB</span>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-sm leading-relaxed mb-8">
+                        Providing precision engineering testing services to ensure the safety and longevity of infrastructure projects across Nepal.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-slate-400 hover:text-orange transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-orange transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-orange transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-orange transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 text-sm uppercase tracking-widest text-orange">Quick Links</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a href="#services" class="hover:text-white transition-colors">Testing Services</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Lab Gallery</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Company</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-6 text-sm uppercase tracking-widest text-orange">Legal</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Accreditation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Sitemap</a></li>
+                    </ul>
+                </div>
             </div>
-            <p class="text-slate-400 text-sm max-w-sm leading-relaxed mb-8">
-              Providing precision engineering testing services to ensure the safety and longevity of infrastructure projects across Nepal.
-            </p>
-            <div class="flex gap-4">
-              <a href="#" class="text-slate-400 hover:text-[#f97316] transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-              <a href="#" class="text-slate-400 hover:text-[#f97316] transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-              <a href="#" class="text-slate-400 hover:text-[#f97316] transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-              <a href="#" class="text-slate-400 hover:text-[#f97316] transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-xs">
+                    © 2026 NC Engineering Consultancy Lab Pvt Ltd. All rights reserved.
+                </p>
+                <p class="text-slate-500 text-xs font-mono">
+                    PRECISION • QUALITY • INTEGRITY
+                </p>
             </div>
-          </div>
-
-          <div>
-            <h4 class="font-bold mb-6 text-sm uppercase tracking-widest text-[#f97316]">Quick Links</h4>
-            <ul class="space-y-4 text-sm text-slate-400">
-              <li><a href="#services" class="hover:text-white transition-colors">Testing Services</a></li>
-              <li><a href="#gallery" class="hover:text-white transition-colors">Lab Gallery</a></li>
-              <li><a href="#about" class="hover:text-white transition-colors">About Company</a></li>
-              <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="font-bold mb-6 text-sm uppercase tracking-widest text-[#f97316]">Legal</h4>
-            <ul class="space-y-4 text-sm text-slate-400">
-              <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
-              <li><a href="#" class="hover:text-white transition-colors">Accreditation</a></li>
-              <li><a href="#" class="hover:text-white transition-colors">Sitemap</a></li>
-            </ul>
-          </div>
         </div>
-
-        <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p class="text-slate-500 text-xs">
-            © 2026 NC Engineering Consultancy Lab Pvt Ltd. All rights reserved.
-          </p>
-          <p class="text-slate-500 text-xs font-mono">
-            PRECISION • QUALITY • INTEGRITY
-          </p>
-        </div>
-      </div>
     </footer>
 
     <!-- Scripts -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
 
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const brandName = document.getElementById('brand-name');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('nav-scrolled');
+                brandName.classList.add('text-white');
+                brandName.classList.remove('text-navy');
+                menuIcon.classList.add('text-white');
+                menuIcon.classList.remove('text-navy');
+                mobileMenuBtn.classList.add('text-white');
+                mobileMenuBtn.classList.remove('text-navy');
+                navLinks.forEach(link => {
+                    link.classList.add('text-white/80');
+                    link.classList.remove('text-navy/80');
+                });
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                brandName.classList.remove('text-white');
+                brandName.classList.add('text-navy');
+                menuIcon.classList.remove('text-white');
+                menuIcon.classList.add('text-navy');
+                mobileMenuBtn.classList.remove('text-white');
+                mobileMenuBtn.classList.add('text-navy');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white/80');
+                    link.classList.add('text-navy/80');
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Reveal on Scroll
+        const reveal = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        };
+
+        window.addEventListener('scroll', reveal);
+        // Initial check
+        reveal();
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your request. Our team will contact you shortly.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
